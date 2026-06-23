@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Merecure — Empanadas Venezolanas</title>
+  <meta name="description" content="Las mejores empanadas venezolanas de Barquisimeto. Masa casera, rellenos generosos y sabor llanero auténtico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600&family=Dancing+Script:wght@700&family=Anton&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================
+       RESET & BASE
+    ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ========================================
+       DESIGN TOKENS
+    ======================================== */
+    :root {
+      /* Surface */
+      --bg:             #fbf9f8;
+      --surface:        #ffffff;
+      --surface-low:    #f5f3f3;
+      --surface-mid:    #efeded;
+
+      /* Color */
+      --primary:        #f5c300;
+      --on-primary:     #1b1c1c;
+      --primary-dim:    #f2c000;
+
+      /* Text */
+      --text:           #1b1c1c;
+      --text-muted:     #5f5e5e;
+
+      /* Outline */
+      --outline:        #d2c5ab;
+      --outline-light:  #e9e8e7;
+
+      /* Shape */
+      --r-sm:   0.5rem;
+      --r-md:   0.75rem;
+      --r-lg:   1rem;
+      --r-xl:   1.5rem;
+
+      /* Shadow */
+      --shadow-sm: 0 10px 30px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
+
+      /* Layout */
+      --container: 1200px;
+      --gap-sec:   80px;
+    }
+
+    /* ========================================
+       UTILITIES
+    ======================================== */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: var(--gap-sec) 0; }
+
+    .sec-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .sec-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+    .sec-header-center { text-align: center; margin-bottom: 56px; }
+    .sec-header-center .sec-sub { margin: 0 auto; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 13px 26px;
+      border-radius: var(--r-sm);
+      border: none;
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(0.93); transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--outline);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+    /* ========================================
+       NAVBAR
+    ======================================== */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-light);
+    }
+    .navbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar-logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .navbar-logo span { color: var(--primary); }
+
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .navbar-links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .navbar-links a:hover { color: var(--text); }
+
+    .navbar-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .navbar-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--surface);
+      border-top: 1px solid var(--outline-light);
+      padding: 16px 24px 24px;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 13px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--outline-light);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu .btn-primary {
+      margin-top: 20px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ========================================
+       HERO
+    ======================================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 580px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('asset/hero.webp') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.38);
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-width: 720px;
+    }
+
+    .hero-tagline-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .hero-tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(22px, 3.5vw, 36px);
+      font-weight: 700;
+      color: #f5c300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    /* Decorative golden dashes */
+    .hero-tagline-wrap::before,
+    .hero-tagline-wrap::after {
+      content: '';
+      position: absolute;
+      background: #f5c300;
+      border-radius: 2px;
+    }
+    /* Top-left dash */
+    .hero-tagline-wrap::before {
+      width: 22px; height: 4px;
+      top: -10px; left: -28px;
+      transform: rotate(-40deg);
+    }
+    /* Top-right dash */
+    .hero-tagline-wrap::after {
+      width: 16px; height: 4px;
+      top: -14px; right: -22px;
+      transform: rotate(30deg);
+    }
+    .dash-extra {
+      position: absolute;
+      background: #f5c300;
+      border-radius: 2px;
+    }
+    .dash-1 { width: 10px; height: 3px; top: 2px;  left: -42px; transform: rotate(-15deg); }
+    .dash-2 { width: 18px; height: 3px; bottom: 0px; right: -36px; transform: rotate(45deg); }
+    .dash-3 { width: 8px;  height: 3px; top: -4px; right: -38px; transform: rotate(-20deg); }
+
+    .hero-title-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(64px, 12vw, 120px);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-shadow: 0 3px 16px rgba(0,0,0,0.4);
+    }
+    .hero-doodle-heart {
+      position: absolute;
+      top: -4px;
+      right: -36px;
+      width: 28px;
+      height: 28px;
+      opacity: 0.92;
+    }
+
+    .hero-brush {
+      display: inline-block;
+      background: #f5c300;
+      color: #1b1c1c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(13px, 1.8vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 28px;
+      border-radius: 3px;
+      transform: skewX(-2deg);
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.82);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    /* Hero icons row */
+    .hero-icons {
+      display: flex;
+      gap: clamp(20px, 4vw, 48px);
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .hero-icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .hero-icon-circle {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-icon-circle svg {
+      width: 22px;
+      height: 22px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hero-icon-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      max-width: 72px;
+      line-height: 1.3;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5c300;
+      color: #1b1c1c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 9999px;
+      transition: filter 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { filter: brightness(0.93); transform: translateY(-2px); }
+
+    /* Hero seal */
+    .hero-seal {
+      position: absolute;
+      bottom: 40px;
+      right: 52px;
+      width: 110px;
+      height: 110px;
+      border: 2px solid rgba(255,255,255,0.75);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      background: rgba(0,0,0,0.28);
+      backdrop-filter: blur(2px);
+      text-align: center;
+      padding: 12px;
+      z-index: 3;
+    }
+    .seal-line1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.2;
+    }
+    .seal-line2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .seal-line3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.2;
+    }
+    .seal-heart {
+      font-size: 13px;
+      color: #ffffff;
+      margin-top: 3px;
+      line-height: 1;
+    }
+
+    @media (max-width: 480px) {
+      .hero-icons { gap: 14px; }
+      .hero-icon-circle { width: 40px; height: 40px; }
+      .hero-icon-circle svg { width: 18px; height: 18px; }
+      .hero-icon-label { font-size: 8px; max-width: 60px; }
+      .hero-seal { width: 88px; height: 88px; bottom: 24px; right: 20px; }
+      .seal-line2 { font-size: 11px; }
+    }
+
+    /* ========================================
+       MENÚ
+    ======================================== */
+    .menu-section { background: var(--bg); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    /* Combos section */
+    .combos-section {
+      background: var(--surface-low);
+      padding: 56px 0;
+      border-top: 1px solid var(--outline-light);
+    }
+    .combos-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      gap: 28px;
+      justify-content: center;
+    }
+    .combos-grid .product-card { box-shadow: var(--shadow-md); }
+    .combos-grid .product-img { height: 240px; }
+
+    @media (max-width: 768px) {
+      .combos-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--outline-light);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+      flex: 1;
+    }
+    .product-price {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 3px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .product-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 10px 16px;
+      border-radius: var(--r-sm);
+      transition: background 0.2s;
+    }
+    .product-btn:hover { background: #333; }
+
+    /* ========================================
+       BANNER SPLIT (seccion1)
+    ======================================== */
+    .banner-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+    }
+    .banner-split-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .banner-split-content {
+      background: var(--surface-low);
+      padding: 72px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .banner-accent {
+      display: block;
+      width: 44px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    .banner-split-content .sec-title {
+      font-size: 38px;
+      line-height: 1.15;
+    }
+    .banner-split-content p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 440px;
+    }
+
+    /* ========================================
+       CALIDAD ARTESANAL
+    ======================================== */
+    .calidad-section { background: var(--surface-low); }
+
+    .calidad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+    .calidad-card {
+      background: var(--surface);
+      border-radius: var(--r-lg);
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .calidad-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .calidad-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--on-primary);
+      fill: none;
+    }
+    .calidad-card-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .calidad-card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .calidad-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .calidad-photos img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: var(--r-lg);
+    }
+
+    /* ========================================
+       VISÍTANOS
+    ======================================== */
+    .visitanos-section { background: var(--bg); }
+
+    .visitanos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .visitanos-map {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 3;
+    }
+    .visitanos-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .visitanos-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 8px;
+    }
+    .info-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .info-ico {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      background: var(--primary);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-ico svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--on-primary);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .info-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .visitanos-cta { margin-top: 4px; }
+    .visitanos-cta .btn-primary { font-size: 15px; padding: 14px 32px; }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    .footer {
+      background: #1b1c1c;
+      color: #c8c6c5;
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid #303031;
+      margin-bottom: 32px;
+    }
+    .footer-brand {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .footer-brand span { color: var(--primary); }
+    .footer-desc {
+      font-size: 14px;
+      color: #8a8888;
+      line-height: 1.75;
+      max-width: 260px;
+    }
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 18px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: #c8c6c5;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--primary); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: #555;
+    }
+    .footer-credit {
+      font-size: 13px;
+      color: #555;
+    }
+    .footer-credit a {
+      color: var(--primary);
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .footer-credit a:hover { opacity: 0.8; }
+
+    /* ========================================
+       WHATSAPP BUTTON
+    ======================================== */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      width: 58px;
+      height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+    }
+    .wa-float svg {
+      width: 30px;
+      height: 30px;
+      fill: #fff;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 1024px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+      .menu-grid::after { grid-column: span 0; display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --gap-sec: 60px; }
+      .sec-title { font-size: 26px; }
+
+      .navbar-links, .navbar .btn-primary { display: none; }
+      .navbar-hamburger { display: flex; }
+
+      .hero { height: 72vh; }
+
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .menu-grid::after { display: none; }
+
+      .banner-split { grid-template-columns: 1fr; }
+      .banner-split-img { height: 280px; }
+      .banner-split-content { padding: 48px 28px; }
+      .banner-split-content .sec-title { font-size: 28px; }
+
+      .calidad-grid { grid-template-columns: 1fr; gap: 20px; }
+      .calidad-photos { grid-template-columns: 1fr; }
+      .calidad-photos img { height: 220px; }
+
+      .visitanos-grid { grid-template-columns: 1fr; gap: 36px; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .product-img { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">La <span>Merecure</span></a>
+
+      <ul class="navbar-links">
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#visitanos">Contacto</a></li>
+      </ul>
+
+      <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%AB%93"
+         target="_blank" rel="noopener" class="btn-primary">
+        Ordenar por WhatsApp
+      </a>
+
+      <button class="navbar-hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#menu">Menú</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#visitanos">Contacto</a>
+      <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%AB%93"
+         target="_blank" rel="noopener" class="btn-primary">Ordenar por WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-tagline-wrap">
+        <span class="dash-extra dash-1"></span>
+        <span class="dash-extra dash-2"></span>
+        <span class="dash-extra dash-3"></span>
+        <p class="hero-tagline">— Sabor que enamora,</p>
+      </div>
+      <div class="hero-title-wrap">
+        <h1 class="hero-title">¡EXQUISITAS!</h1>
+        <svg class="hero-doodle-heart" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 27C16 27 4 19.5 4 11.5C4 8.42 6.42 6 9.5 6C11.24 6 12.8 6.82 14 8.1C14.6 7.4 15.26 6.84 16 6.5C16.74 6.84 17.4 7.4 18 8.1C19.2 6.82 20.76 6 22.5 6C25.58 6 28 8.42 28 11.5C28 19.5 16 27 16 27Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 27C15.5 25 13 22 13 22" stroke="white" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <span class="hero-brush">Empanadas Venezolanas</span>
+      <p class="hero-sub">· Hechas con amor ·</p>
+
+      <div class="hero-icons">
+        <!-- Ingredientes seleccionados -->
+        <div class="hero-icon-item">
+          <div class="hero-icon-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2a5 5 0 0 1 5 5c0 3-5 11-5 11S7 10 7 7a5 5 0 0 1 5-5z"/>
+              <circle cx="12" cy="7" r="2"/>
+            </svg>
+          </div>
+          <span class="hero-icon-label">Ingredientes Seleccionados</span>
+        </div>
+        <!-- Recetas auténticas -->
+        <div class="hero-icon-item">
+          <div class="hero-icon-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <span class="hero-icon-label">Recetas Auténticas</span>
+        </div>
+        <!-- Hechas al momento -->
+        <div class="hero-icon-item">
+          <div class="hero-icon-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              <line x1="6" y1="1" x2="6" y2="4"/>
+              <line x1="10" y1="1" x2="10" y2="4"/>
+              <line x1="14" y1="1" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <span class="hero-icon-label">Hechas al Momento</span>
+        </div>
+        <!-- Siempre frescas -->
+        <div class="hero-icon-item">
+          <div class="hero-icon-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 3v3M12 3v3M16 3v3"/>
+              <path d="M4 9h16v2c0 5.523-3.134 9-8 9S4 16.523 4 11V9z"/>
+            </svg>
+          </div>
+          <span class="hero-icon-label">Siempre Frescas</span>
+        </div>
+      </div>
+
+      <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20mis%20empanadas%20%F0%9F%AB%93"
+         target="_blank" rel="noopener" class="hero-cta">
+        ♡ Pide las tuyas
+      </a>
+    </div>
+
+    <!-- Sello inferior derecho -->
+    <div class="hero-seal">
+      <span class="seal-line1">Hechas con</span>
+      <span class="seal-line2">Ingredientes</span>
+      <span class="seal-line3">de Calidad</span>
+      <span class="seal-heart">♡</span>
+    </div>
+
+  </section>
+
+  <!-- ===================== MENÚ ===================== -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="sec-header-center">
+        <p class="sec-label">Lo que tenemos para ti</p>
+        <h2 class="sec-title">Nuestro Menú</h2>
+        <p class="sec-sub">Empanadas artesanales con masa casera y rellenos generosos. Sabor venezolano de verdad.</p>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20queso.webp" alt="Empanada de Queso" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Queso</p>
+            <span class="product-price">$1.50</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Queso%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20jamon%20y%20queso.webp" alt="Empanada de Jamón y Queso" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Jamón y Queso</p>
+            <span class="product-price">$2.00</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Jam%C3%B3n%20y%20Queso%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20pollo.webp" alt="Empanada de Pollo" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Pollo</p>
+            <span class="product-price">$2.00</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Pollo%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20domino.webp" alt="Empanada de Dominó" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Dominó</p>
+            <span class="product-price">$2.00</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Domin%C3%B3%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20carne%20mechada.webp" alt="Empanada de Carne Mechada" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Carne Mechada</p>
+            <span class="product-price">$2.50</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Carne%20Mechada%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20pabellon.webp" alt="Empanada de Pabellón" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Pabellón</p>
+            <span class="product-price">$2.50</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Pabell%C3%B3n%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20cazon.webp" alt="Empanada de Cazón" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Cazón</p>
+            <span class="product-price">$2.50</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Caz%C3%B3n%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img class="product-img" src="asset/empanada%20de%20camaron.webp" alt="Empanada de Camarón" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Empanada de Camarón</p>
+            <span class="product-price">$3.00</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20una%20Empanada%20de%20Camar%C3%B3n%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMBOS ===================== -->
+  <div class="combos-section">
+    <div class="container">
+      <div class="combos-header">
+        <p class="sec-label">Una experiencia completa</p>
+        <h2 class="sec-title">Nuestros Combos</h2>
+      </div>
+      <div class="combos-grid">
+        <div class="product-card">
+          <img class="product-img" src="asset/combo%20empanadas%20con%20malta.webp" alt="Combo La Merecure" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Combo La Merecure</p>
+            <span class="product-price">$4.50</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20el%20Combo%20La%20Merecure%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <img class="product-img" src="asset/combo3.webp" alt="Combo Familiar" loading="lazy" />
+          <div class="product-body">
+            <p class="product-name">Combo Familiar</p>
+            <span class="product-price">$5.50</span>
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20pedir%20el%20Combo%20Familiar%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="product-btn">Pedir ahora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BANNER SPLIT ===================== -->
+  <div class="banner-split" id="nosotros">
+    <img class="banner-split-img" src="asset/seccion1.webp" alt="Empanadas artesanales La Merecure" loading="lazy" />
+    <div class="banner-split-content">
+      <span class="banner-accent"></span>
+      <p class="sec-label">Nuestra historia</p>
+      <h2 class="sec-title" style="font-size:38px;line-height:1.15;">
+        Sabor que nace<br>del corazón llanero
+      </h2>
+      <p>En La Merecure llevamos la tradición de Barquisimeto a cada empanada. Ingredientes frescos, masa elaborada a mano y rellenos que no mienten. Porque para nosotros, cocinar bien es una forma de quererte.</p>
+      <div>
+        <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%AB%93"
+           target="_blank" rel="noopener" class="btn-primary">Hacer mi pedido</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CALIDAD ARTESANAL ===================== -->
+  <section class="section calidad-section">
+    <div class="container">
+      <div class="sec-header-center">
+        <p class="sec-label">Por qué elegirnos</p>
+        <h2 class="sec-title">Calidad Artesanal</h2>
+        <p class="sec-sub">Cada empanada es una promesa: masa casera, relleno abundante y amor a la receta.</p>
+      </div>
+
+      <div class="calidad-grid">
+        <div class="calidad-card">
+          <div class="calidad-icon">
+            <!-- Flame / freshness -->
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c0 0-4 4-4 8a4 4 0 0 0 8 0c0-1.5-.5-3-1.5-4.5C14 7 14.5 9 13 10.5c0 0 1-5-1-8.5z"/>
+              <path d="M9 18c0 1.657 1.343 3 3 3s3-1.343 3-3"/>
+            </svg>
+          </div>
+          <p class="calidad-card-title">Masa Casera</p>
+          <p class="calidad-card-desc">Preparada cada mañana con harina de maíz seleccionada. Sin conservantes, sin atajos.</p>
+        </div>
+
+        <div class="calidad-card">
+          <div class="calidad-icon">
+            <!-- Heart / generous -->
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <p class="calidad-card-title">Rellenos Generosos</p>
+          <p class="calidad-card-desc">Nada de pellizcos: llenamos cada empanada con el sabor que mereces. Carne, queso, pollo o pabellón.</p>
+        </div>
+
+        <div class="calidad-card">
+          <div class="calidad-icon">
+            <!-- Star / artisan -->
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <p class="calidad-card-title">Hecho Artesanalmente</p>
+          <p class="calidad-card-desc">Sin máquinas ni líneas de producción. Cada pieza pasa por manos expertas antes de llegar a ti.</p>
+        </div>
+      </div>
+
+      <div class="calidad-photos">
+        <img src="asset/seccion%202.webp" alt="Preparación artesanal" loading="lazy" />
+        <img src="asset/seccion%203.webp" alt="Ingredientes frescos" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISÍTANOS ===================== -->
+  <section class="section visitanos-section" id="visitanos">
+    <div class="container">
+      <div class="sec-header-center">
+        <p class="sec-label">¿Dónde encontrarnos?</p>
+        <h2 class="sec-title">Visítanos o Pide a Domicilio</h2>
+        <p class="sec-sub">Estamos en el corazón de Barquisimeto. Si no puedes venir, te llevamos las empanadas donde estés.</p>
+      </div>
+
+      <div class="visitanos-grid">
+        <div class="visitanos-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125699.78258847635!2d-69.42067!3d10.07306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e80675b6e1d4f23%3A0xfa6ef86e73ce2baf!2sBarquisimeto%2C%20Lara%2C%20Venezuela!5e0!3m2!1ses!2sve!4v1718200000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación La Merecure en Barquisimeto">
+          </iframe>
+        </div>
+
+        <div class="visitanos-info">
+          <div class="info-row">
+            <div class="info-ico">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="info-label">Dirección</p>
+              <p class="info-val">Barquisimeto, Estado Lara<br>Venezuela</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="info-label">Horario</p>
+              <p class="info-val">Lunes a Sábado<br>8:00 AM – 8:00 PM</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.47 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="info-label">WhatsApp</p>
+              <p class="info-val">+58 412 000 0000</p>
+            </div>
+          </div>
+
+          <div class="visitanos-cta">
+            <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%AB%93"
+               target="_blank" rel="noopener" class="btn-primary">
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">La <span>Merecure</span></p>
+          <p class="footer-desc">Empanadas venezolanas artesanales en Barquisimeto. Masa casera, rellenos generosos y sabor llanero de verdad.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Navegación</p>
+          <ul class="footer-links">
+            <li><a href="#menu">Nuestro Menú</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#visitanos">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Contáctanos</p>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/584120000000" target="_blank" rel="noopener">+58 412 000 0000</a></li>
+            <li><a href="#visitanos">Barquisimeto, Lara</a></li>
+            <li><a href="#visitanos">Lun–Sab · 8AM – 8PM</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 La Merecure. Todos los derechos reservados.</p>
+        <p class="footer-credit">Desarrollado por <a href="https://technecreativ.com" target="_blank" rel="noopener">Techne Creativ</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== WHATSAPP FLOAT ===================== -->
+  <a href="https://wa.me/584120000000?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%AB%93"
+     target="_blank" rel="noopener" class="wa-float" aria-label="Pedir por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  </script>
+
+</body>
+</html>
